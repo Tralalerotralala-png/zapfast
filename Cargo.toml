@@ -56,8 +56,8 @@ egui_extras = { version = "0.38.0", features = ["file", "image", "svg", "webp", 
 # Reads the colour emoji font's bitmaps for the demo tour's GIF fixtures. Keep
 # skrifa aligned with epaint to avoid compiling two versions.
 skrifa = "0.49"
-# Decodes JPEG, PNG, WebP, and GIF images.
-image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+# Decodes JPEG, PNG, WebP, GIF, BMP, and TIFF images.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
 # Draws the picture editor's marks with anti-aliasing. The lottie sticker
 # renderer already brings this version.
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }

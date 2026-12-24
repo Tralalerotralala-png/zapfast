@@ -15944,7 +15944,7 @@ async fn prepare_media(
         .await
         .map_err(|error| error.to_string())??;
         let (width, height) = (decoded.width(), decoded.height());
-        let jpeg = if mime == "image/jpeg" {
+        let jpeg = if image::guess_format(&bytes).ok() == Some(image::ImageFormat::Jpeg) {
             bytes
         } else {
             encode_jpeg(&decoded, 88)?

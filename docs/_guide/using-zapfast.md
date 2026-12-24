@@ -550,17 +550,19 @@ reply actions remain unavailable.
 ## Videos and photos
 
 Click a video to download it to the local cache and play it in its message,
-with sound, a seek bar, a speed chip, and a mute switch; round video messages
-play inside their circle. Click the speed chip to cycle 1x, 1.5x, and 2x, as on
-voice messages: voices keep their pitch, stereo sound stays stereo, and the
-speed stays for the next video until ZapFast quits. Already downloaded videos
-play from their local file. Playback
+with sound, a seek bar, a speed chip, and a mute switch (hover the mute
+switch for a vertical volume slider; clicking mutes or unmutes while remembering
+the level); round video messages play inside their circle. Click the speed chip
+to cycle 1x, 1.5x, and 2x, as on voice messages: voices keep their pitch, stereo
+sound stays stereo, and the volume and speed stay for the next video until
+ZapFast quits. Already downloaded videos play from their local file. Playback
 waits for the download to finish; videos over the
 [64 MiB automatic download limit](#attachments) download when you click them.
 Double-click one, or use the button at the end of its
 controls, to play it in the full-window viewer:
-Space plays and pauses, the arrows jump five seconds, M mutes, S changes the
-speed, and Escape closes the viewer and stops the video. Use **Copy video** in a
+Space plays and pauses, the left and right arrows jump five seconds, the up and
+down arrows adjust the volume, M mutes, S changes the speed, and Escape closes
+the viewer and stops the video. Use **Copy video** in a
 video's menu or full-window viewer (`Ctrl+C` / `Cmd+C`) to place the video file
 on the clipboard so you can paste it into another chat or app. The built-in
 player supports H.264 video in MP4 files; other formats open in your system
@@ -1195,10 +1197,10 @@ keyboard layouts that use it. On every platform, `zapfast quit` in a terminal or
 the running copy the same way, and does nothing when none runs. A copy from
 before this command is left running, and the command says so and fails.
 With several numbers linked, a notification's title also names the number it
-came to. The tray icon shows how many chats are unread, up to 9+. It is white on a dark
-panel and black on a light one: on Windows it follows the taskbar, and on Linux
-the desktop's colour scheme (GNOME's top bar counts as dark). A Linux desktop
-that does not say keeps the green icon. Launchers that support
+came to. The tray icon shows how many chats are unread, up to 9+. On Windows it keeps
+the full-colour green icon; on Linux it is white on a dark panel and black on a
+light one following the desktop's colour scheme (GNOME's top bar counts as
+dark), or keeps the green icon when the desktop does not say. Launchers that support
 the Unity Launcher API
 show the unread count as a badge on the app icon: KDE Plasma's taskbar, with
 **Show badges** enabled in the Task Manager settings, and GNOME's Dash to Dock

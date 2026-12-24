@@ -2779,11 +2779,11 @@ impl App {
         self.system_appearance.as_ref()?.dark()
     }
 
-    /// Whether the taskbar is dark, which Windows sets apart from the apps'
-    /// light or dark mode.
+    /// Windows "Show hidden icons" renders the app's full-colour green tray icon
+    /// matching the taskbar instead of monochrome templates.
     #[cfg(windows)]
     fn panel_is_dark(&self) -> Option<bool> {
-        crate::util::windows_taskbar_dark()
+        None
     }
 
     /// The macOS menu bar recolours its template icon by itself.
@@ -9980,6 +9980,7 @@ impl App {
             }
             Action::SeekVideo { message, fraction } => self.video.seek(&message, fraction),
             Action::ToggleVideoSound => self.video.toggle_mute(),
+            Action::SetVideoVolume(volume) => self.video.set_volume(volume),
             Action::CycleVideoSpeed => self.video.cycle_speed(),
             Action::ExpandVideo { message, path } => self.expand_video(message, path, ctx),
             Action::SeekVoice {
@@ -18654,6 +18655,17 @@ mod tests {
         assert_eq!(super::tray_colour(Some(true)), IconColour::White);
         assert_eq!(super::tray_colour(Some(false)), IconColour::Black);
         assert_eq!(super::tray_colour(None), IconColour::Original);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn the_windows_tray_icon_keeps_its_original_green_colour() {
+        let app = app();
+        assert_eq!(app.panel_is_dark(), None);
+        assert_eq!(
+            super::tray_colour(app.panel_is_dark()),
+            fastframe_tray::IconColour::Original
+        );
     }
 
     #[test]
